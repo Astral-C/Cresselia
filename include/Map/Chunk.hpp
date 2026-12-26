@@ -1,15 +1,19 @@
 #ifndef __MAP_CHUNK_H__
 #define __MAP_CHUNK_H__
 #include <glm/glm.hpp>
+#include <vector>
 #include "NDS/System/Archive.hpp"
+#include "glm/ext/vector_float3.hpp"
 
 namespace MapGraphicsHandler {
+    void InitShaders();
     void ClearModelCache();
+    void Cleanup();
 }
 
 struct MapChunkHeader {
     uint8_t mAreaID;
-    uint8_t mMoveModelID;
+    uint8_t mMovemModelID;
     uint16_t mMatrixID;
     uint16_t mScriptID;
     uint16_t mSpScriptID;
@@ -41,22 +45,51 @@ struct Building {
     uint32_t mPickID { 0 };
 };
 
+struct TerrainVertex {
+    glm::vec3 mPosition;
+    glm::vec2 mTexCoord;
+};
+
+struct TerrainPlate {
+    glm::vec2 mTopLeft, mBottomRight;
+    glm::vec3 mNormal;
+    float mConst;
+};
+
+struct TerrainStrip {
+    float mScanline;
+    uint16_t mStripSize;
+    uint16_t mStripStart;
+};
+
+struct Terrain {
+    std::vector<TerrainStrip> mStrips {};
+    std::vector<TerrainPlate> mPlates {};
+    std::vector<uint16_t> mPlateGroups {};
+};
+
 class MapChunk {
     std::vector<Building> mBuildings {};
     std::vector<uint8_t> mModelData {};
     std::vector<uint8_t> mBDHCData {};
+
+    uint32_t mTerrainVAO { 0 }, mTerrainVBO { 0 }, mTerrainVertexCount { 0 };
+    uint32_t mCollisionTextures[2] { 0xFFFFFFFF, 0xFFFFFFFF };
+    
 public:
-    std::array<std::pair<uint8_t, uint8_t>, 1024> mMovementPermissions {};
     uint16_t mID;
 
+    Terrain mTerrain {};
+    
+    std::array<std::pair<uint8_t, uint8_t>, 1024> mTileAttributes {};
     std::vector<Building> GetBuildings() { return mBuildings; }
-
-    //std::array<std::pair<uint8_t, uint8_t>, 1024>& GetMovementPermissions() { return mMovementPermissions; }
 
     Building* Select(uint32_t id);
 
     void LoadGraphics(std::shared_ptr<Palkia::Nitro::File> mapTex, std::shared_ptr<Palkia::Nitro::Archive> buildModels);
-
+    void GeneratePermsTextures();
+    void GenerateBDHCGeometry();
+    
     void RemoveBuilding(uint32_t i) {
         mBuildings.erase(mBuildings.begin() + (std::size_t)i);
     }
@@ -69,8 +102,10 @@ public:
     void ImportChunkNSBMD(std::string path);
     void ExportChunkNSBMD(std::string path);
     
-    void Draw(uint8_t cx, uint8_t cy, uint8_t cz, glm::mat4 v);
+    void Draw(uint8_t cx, uint8_t cy, uint8_t cz, glm::mat4 v, bool drawPerms=false, int overlayScale=8);
     void Save(std::shared_ptr<Palkia::Nitro::Archive> archive);
+
+    uint32_t GetPermsImage() { return mCollisionTextures[0]; }
 
     MapChunk(bStream::CStream&, std::string);
     MapChunk();

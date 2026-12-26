@@ -7,9 +7,9 @@
 #include <map>
 
 struct MatrixEntry {
-    uint8_t mHeight;
-    uint16_t mChunk;
-    uint16_t mHeader;
+    uint8_t mHeight { 0x00 };
+    uint16_t mChunk { 0xFFFF };
+    uint16_t mHeader { 0xFFFF };
 };
 
 class Matrix {

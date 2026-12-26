@@ -27,7 +27,6 @@ class UCresseliaContext {
 
 	USceneCamera mCamera;
 	CAreaRenderer mAreaRenderer;
-	CPointSpriteManager mPointRenderer;
 
 	uint32_t mMainDockSpaceID;
 	uint32_t mDockNodeLeftID;

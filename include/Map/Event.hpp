@@ -83,10 +83,9 @@ struct EventData {
     std::vector<Trigger> triggerEvents;
 };
 
-EventData LoadEvents(std::shared_ptr<Palkia::Nitro::File>,std::shared_ptr<Palkia::Nitro::File>);
+EventData LoadEvents(std::shared_ptr<Palkia::Nitro::File>);
 void SaveEvents(std::shared_ptr<Palkia::Nitro::File>, EventData);
 
-void LoadEventModel(Palkia::Nitro::Archive&, CPointSpriteManager&);
-void RenderEvent(glm::mat4, uint32_t, uint32_t);
+void InitEventSprites(Palkia::Nitro::Archive& arc, CPointSpriteManager& manager);
 
 #endif

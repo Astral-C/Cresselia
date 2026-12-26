@@ -37,6 +37,7 @@ void LoadGameResources(std::unique_ptr<Palkia::Nitro::Rom>& mRom){
 		auto encounterArchive = Palkia::Nitro::Archive(encounterArcStream);
 		EncounterSetCount = encounterArchive.GetFileCount();
 	}
+
     auto pokeIconArcFile = mRom->GetFile(config.mPokemonIconPath);
 	bStream::CMemoryStream pokeIconStrm(pokeIconArcFile->GetData(), pokeIconArcFile->GetSize(), bStream::Endianess::Little, bStream::OpenMode::In);
     auto pokeIconArc = Palkia::Nitro::Archive(pokeIconStrm);

@@ -6,37 +6,20 @@
 #include <format>
 #include <vector>
 
-std::vector<std::vector<uint8_t>> mOverworldTextures;
+void InitEventSprites(Palkia::Nitro::Archive& arc, CPointSpriteManager& manager){
+    manager.Init(64, 364);
 
-void LoadEventModel(Palkia::Nitro::Archive& arc, CPointSpriteManager& manager){
-    auto evModel = std::make_shared<Palkia::Formats::NSBMD>();
-    bStream::CMemoryStream stream(arc.GetFileByIndex(421)->GetData(), arc.GetFileByIndex(421)->GetSize(), bStream::Endianess::Little, bStream::OpenMode::In);
-    evModel->Load(stream);
-
-    manager.Init(32, 421);
-
-    for(int x = 0; x <= 420; x++){
+    for(int x = 0; x <= 364; x++){
         bStream::CMemoryStream texStrm(arc.GetFileByIndex(x)->GetData(), arc.GetFileByIndex(x)->GetSize(), bStream::Endianess::Little, bStream::OpenMode::In);
         Palkia::Formats::NSBTX tex;
         tex.Load(texStrm);
-        std::vector<uint8_t> texDataConverted = tex.GetTextures().Items()[0].second->Convert(*tex.GetPalettes().Items()[0].second);
-        manager.SetBillboardTextureData(texDataConverted.data(), x);
+        std::vector<uint8_t> texDataConverted = tex.GetTextures().Items()[tex.GetTextures().Items().size() > 11 ? 11 : 0].second->Convert(*tex.GetPalettes().Items()[0].second);
+        manager.SetBillboardTextureData(texDataConverted.data(), x, tex.GetTextures().Items()[0].second->GetWidth(), tex.GetTextures().Items()[0].second->GetHeight());
     }
 }
 
-void RenderEvent(glm::mat4 m, uint32_t id, uint32_t sprite){
-
-}
-
-EventData LoadEvents(std::shared_ptr<Palkia::Nitro::File> file, std::shared_ptr<Palkia::Nitro::File> moveModelFile){
+EventData LoadEvents(std::shared_ptr<Palkia::Nitro::File> file){
     bStream::CMemoryStream eventStream(file->GetData(), file->GetSize(), bStream::Endianess::Little, bStream::OpenMode::In);
-    bStream::CMemoryStream moveModelStream(moveModelFile->GetData(), moveModelFile->GetSize(), bStream::Endianess::Little, bStream::OpenMode::In);
-
-    std::vector<uint16_t> moveModelIDs;
-    while(moveModelStream.getSize() - moveModelStream.tell() >= 2){
-        uint16_t id = moveModelStream.readUInt16();
-        moveModelIDs.push_back(id);
-    }
 
     EventData events = {};
 
@@ -84,7 +67,7 @@ EventData LoadEvents(std::shared_ptr<Palkia::Nitro::File> file, std::shared_ptr<
         overworld.y = eventStream.readInt16();
         overworld.z = eventStream.readUInt32();
 
-        std::cout << std::format("Reading Overworld Evt w/ Position {},{},{}", overworld.x, overworld.y, overworld.z) << std::endl;
+        std::cout << std::format("[Cresselia|Event]: Read Overworld With ID {:x}", overworld.overlayID) << std::endl;
 
         events.overworldEvents.emplace_back(std::move(overworld));
     }
@@ -101,7 +84,6 @@ EventData LoadEvents(std::shared_ptr<Palkia::Nitro::File> file, std::shared_ptr<
         warp.targetHeader = eventStream.readUInt16();
         warp.anchor = eventStream.readUInt16();
         warp.height = eventStream.readUInt32();
-        std::cout << std::format("Reading Warp Evt w/ Position {},{}", warp.x, warp.y) << std::endl;
         events.warpEvents.emplace_back(std::move(warp));
     }
 
@@ -120,7 +102,6 @@ EventData LoadEvents(std::shared_ptr<Palkia::Nitro::File> file, std::shared_ptr<
         trigger.z = eventStream.readUInt16();
         trigger.expect = eventStream.readUInt16();
         trigger.watch = eventStream.readUInt16();
-        std::cout << std::format("Reading Trigger Evt w/ Position {},{},{}", trigger.x, trigger.y, trigger.z) << std::endl;
         events.triggerEvents.emplace_back(std::move(trigger));
     }
     events.triggerEvents.shrink_to_fit();

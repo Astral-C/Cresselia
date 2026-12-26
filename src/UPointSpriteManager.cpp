@@ -148,11 +148,20 @@ void CPointSpriteManager::SetBillboardTexture(std::filesystem::path ImagePath, i
 	stbi_image_free(img);
 }
 
-void CPointSpriteManager::SetBillboardTextureData(uint8_t* data, int TextureIndex){
+void CPointSpriteManager::SetBillboardTextureData(uint8_t* data, int TextureIndex, uint32_t w, uint32_t h){
     if(data == nullptr) return;
 
+    if(w == 0){
+        w = mBillboardResolution;
+    }
+    if(h == 0){
+        h = mBillboardResolution;
+    }
+    
+    int xpos = (mBillboardResolution / 2) - (w / 2);
+    int ypos = (mBillboardResolution / 2) - (h / 2);
     glBindTexture(GL_TEXTURE_2D_ARRAY, mTextureID);
-    glTexSubImage3D(GL_TEXTURE_2D_ARRAY, 0, 0, 0, TextureIndex, mBillboardResolution, mBillboardResolution, 1, GL_RGBA, GL_UNSIGNED_BYTE, data);
+    glTexSubImage3D(GL_TEXTURE_2D_ARRAY, 0, xpos, ypos, TextureIndex, w, h, 1, GL_RGBA, GL_UNSIGNED_BYTE, data);
     glBindTexture(GL_TEXTURE_2D_ARRAY, 0);
 }
 
@@ -178,9 +187,6 @@ void CPointSpriteManager::Draw(USceneCamera *Camera) {
 
 	glm::mat4 mvp;
 	mvp = Camera->GetProjectionMatrix() * Camera->GetViewMatrix() * glm::identity<glm::mat4>();
-
-    glUseProgram(0);
-    glBindVertexArray(0);
 
     glUseProgram(mShaderID);
 

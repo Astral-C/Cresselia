@@ -27,7 +27,7 @@ class CPointSpriteManager {
 public:
 
 	void SetBillboardTexture(std::filesystem::path ImagePath, int TextureIndex);
-	void SetBillboardTextureData(uint8_t* data, int TextureIndex);
+	void SetBillboardTextureData(uint8_t* data, int TextureIndex, uint32_t w=0, uint32_t h=0);
 	void Draw(USceneCamera* Camera);
 
     void UpdateData(std::vector<CPointSprite>& sprites);

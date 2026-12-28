@@ -161,7 +161,7 @@ void DrawPanel(std::string& ContextTool){
     
                 // Draw Combo box of area placard images
                 ImGui::SetNextItemWidth(190);
-                if(ImGui::BeginCombo(std::format("##areaWinGraSelect{}", SelectedHeaderIndex).data(), nullptr, ImGuiComboFlags_CustomPreview)){
+                if(ImGui::BeginCombo(std::format("##areaWinGraSelect{}", SelectedHeaderIndex).data(), nullptr, 0)){
                     for(uint32_t j = 0; j < AreaTypeImages.size(); j++){
                         bool is_selected = (Headers[SelectedHeaderIndex].mTextBoxType-1 == j);
                         float cursorX = ImGui::GetCursorPosX();

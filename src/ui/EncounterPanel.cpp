@@ -361,7 +361,7 @@ void DrawPanel(){
 			ImGui::Text(std::format("{}%%", slotTitles[x]).data());
 			ImGui::SameLine();
 
-			if(ImGui::BeginCombo(std::format("##pokeSlot{}Walk", x).data(), nullptr, ImGuiComboFlags_CustomPreview)){
+			if(ImGui::BeginCombo(std::format("##pokeSlot{}Walk", x).data(), nullptr, 0)){
 				for(uint32_t i = 0; i < PokemonNames.size(); i++){
 						bool is_selected = (CurrentEncounterData.mWalking[x] == i);
 						if(i < PokemonIcons.size()){
@@ -396,7 +396,7 @@ void DrawPanel(){
 				ImGui::TableNextColumn();
 				ImGui::Text(std::format("{}%%", fiveSlotTitles[x]).data());
 				ImGui::SameLine();
-				if(ImGui::BeginCombo(std::format("##pokeSlot{}Surf", x).data(), nullptr, ImGuiComboFlags_CustomPreview)){
+				if(ImGui::BeginCombo(std::format("##pokeSlot{}Surf", x).data(), nullptr, 0)){
 					for(uint32_t i = 0; i < PokemonNames.size(); i++){
 							bool is_selected = (CurrentEncounterData.mSurf[x] == i);
 							ImGui::Image(PokemonIcons[i], {32,32});
@@ -428,7 +428,7 @@ void DrawPanel(){
 				ImGui::TableNextColumn();
 				ImGui::Text(std::format("{}%%", fiveSlotTitles[x]).data());
 				ImGui::SameLine();
-				if(ImGui::BeginCombo(std::format("##pokeSlot{}OldRod", x).data(), nullptr, ImGuiComboFlags_CustomPreview)){
+				if(ImGui::BeginCombo(std::format("##pokeSlot{}OldRod", x).data(), nullptr, 0)){
 					for(uint32_t i = 0; i < PokemonNames.size(); i++){
 							bool is_selected = (CurrentEncounterData.mOldRod[x] == i);
 							ImGui::Image(PokemonIcons[i], {32,32});
@@ -461,7 +461,7 @@ void DrawPanel(){
 				ImGui::TableNextColumn();
 				ImGui::Text(std::format("{}%%", fiveSlotTitles[x]).data());
 				ImGui::SameLine();
-				if(ImGui::BeginCombo(std::format("##pokeSlot{}GoodRod", x).data(), nullptr, ImGuiComboFlags_CustomPreview)){
+				if(ImGui::BeginCombo(std::format("##pokeSlot{}GoodRod", x).data(), nullptr, 0)){
 					for(uint32_t i = 0; i < PokemonNames.size(); i++){
 							bool is_selected = (CurrentEncounterData.mGoodRod[x] == i);
 							ImGui::Image(PokemonIcons[i], {32,32});
@@ -493,7 +493,7 @@ void DrawPanel(){
 				ImGui::TableNextColumn();
 				ImGui::Text(std::format("{}%%", fiveSlotTitles[x]).data());
 				ImGui::SameLine();
-				if(ImGui::BeginCombo(std::format("##pokeSlot{}SuperRod", x).data(), nullptr, ImGuiComboFlags_CustomPreview)){
+				if(ImGui::BeginCombo(std::format("##pokeSlot{}SuperRod", x).data(), nullptr, 0)){
 					for(uint32_t i = 0; i < PokemonNames.size(); i++){
 							bool is_selected = (CurrentEncounterData.mSuperRod[x] == i);
 							ImGui::Image(PokemonIcons[i], {32,32});
@@ -541,7 +541,7 @@ void DrawPanel(){
 		for(int x = 0; x < 2; x++){
 			ImGui::Text("10%%");
 			ImGui::SameLine();
-			if(ImGui::BeginCombo(std::format("##pokeSlot{}Morning", x).data(), nullptr, ImGuiComboFlags_CustomPreview)){
+			if(ImGui::BeginCombo(std::format("##pokeSlot{}Morning", x).data(), nullptr, 0)){
 				for(uint32_t i = 0; i < PokemonNames.size(); i++){
 						bool is_selected = (CurrentEncounterData.mMorningPokemon[x] == i);
 						ImGui::Image(PokemonIcons[i], {32,32});
@@ -567,7 +567,7 @@ void DrawPanel(){
 		for(int x = 0; x < 2; x++){
 			ImGui::Text("10%%");
 			ImGui::SameLine();
-			if(ImGui::BeginCombo(std::format("##pokeSlot{}Night", x).data(), nullptr, ImGuiComboFlags_CustomPreview)){
+			if(ImGui::BeginCombo(std::format("##pokeSlot{}Night", x).data(), nullptr, 0)){
 				for(uint32_t i = 0; i < PokemonNames.size(); i++){
 						bool is_selected = (CurrentEncounterData.mNightPokemon[x] == i);
 						ImGui::Image(PokemonIcons[i], {32,32});
@@ -593,7 +593,7 @@ void DrawPanel(){
 		for(int x = 0; x < 2; x++){
 			ImGui::Text("20%%");
 			ImGui::SameLine();
-			if(ImGui::BeginCombo(std::format("##pokeSlot{}Swarm", x).data(), nullptr, ImGuiComboFlags_CustomPreview)){
+			if(ImGui::BeginCombo(std::format("##pokeSlot{}Swarm", x).data(), nullptr, 0)){
 				for(uint32_t i = 0; i < PokemonNames.size(); i++){
 						bool is_selected = (CurrentEncounterData.mSwarmPokemon[x] == i);
 						ImGui::Image(PokemonIcons[i], {32,32});
@@ -632,7 +632,7 @@ void DrawPanel(){
 
 		for(int x = 0; x < 4; x++){
 			ImGui::TableNextColumn();
-			if(ImGui::BeginCombo(std::format("##pokeSlotRadar{}", x).data(), nullptr, ImGuiComboFlags_CustomPreview)){
+			if(ImGui::BeginCombo(std::format("##pokeSlotRadar{}", x).data(), nullptr, 0)){
 				for(uint32_t i = 0; i < PokemonNames.size(); i++){
 						bool is_selected = (CurrentEncounterData.mRadarPokemon[x] == i);
 						ImGui::Image(PokemonIcons[i], {32,32});
@@ -675,7 +675,7 @@ void DrawPanel(){
 		for(int x = 0; x < 2; x++){
 			ImGui::Text("4%%");
 			ImGui::SameLine();
-			if(ImGui::BeginCombo(std::format("##pokeSlot{}Ruby", x).data(), nullptr, ImGuiComboFlags_CustomPreview)){
+			if(ImGui::BeginCombo(std::format("##pokeSlot{}Ruby", x).data(), nullptr, 0)){
 				for(uint32_t i = 0; i < PokemonNames.size(); i++){
 						bool is_selected = (CurrentEncounterData.mRuby[x] == i);
 						ImGui::Image(PokemonIcons[i], {32,32});
@@ -701,7 +701,7 @@ void DrawPanel(){
 		for(int x = 0; x < 2; x++){
 			ImGui::Text("4%%");
 			ImGui::SameLine();
-			if(ImGui::BeginCombo(std::format("##pokeSlot{}Sapphire", x).data(), nullptr, ImGuiComboFlags_CustomPreview)){
+			if(ImGui::BeginCombo(std::format("##pokeSlot{}Sapphire", x).data(), nullptr, 0)){
 				for(uint32_t i = 0; i < PokemonNames.size(); i++){
 						bool is_selected = (CurrentEncounterData.mSapphire[x] == i);
 						ImGui::Image(PokemonIcons[i], {32,32});
@@ -727,7 +727,7 @@ void DrawPanel(){
 		for(int x = 0; x < 2; x++){
 			ImGui::Text("4%%");
 			ImGui::SameLine();
-			if(ImGui::BeginCombo(std::format("##pokeSlot{}Emerald", x).data(), nullptr, ImGuiComboFlags_CustomPreview)){
+			if(ImGui::BeginCombo(std::format("##pokeSlot{}Emerald", x).data(), nullptr, 0)){
 				for(uint32_t i = 0; i < PokemonNames.size(); i++){
 						bool is_selected = (CurrentEncounterData.mEmerald[x] == i);
 						ImGui::Image(PokemonIcons[i], {32,32});
@@ -753,7 +753,7 @@ void DrawPanel(){
 		for(int x = 0; x < 2; x++){
 			ImGui::Text("4%%");
 			ImGui::SameLine();
-			if(ImGui::BeginCombo(std::format("##pokeSlot{}FireRed", x).data(), nullptr, ImGuiComboFlags_CustomPreview)){
+			if(ImGui::BeginCombo(std::format("##pokeSlot{}FireRed", x).data(), nullptr, 0)){
 				for(uint32_t i = 0; i < PokemonNames.size(); i++){
 						bool is_selected = (CurrentEncounterData.mFireRed[x] == i);
 						ImGui::Image(PokemonIcons[i], {32,32});
@@ -779,7 +779,7 @@ void DrawPanel(){
 		for(int x = 0; x < 2; x++){
 			ImGui::Text("4%%");
 			ImGui::SameLine();
-			if(ImGui::BeginCombo(std::format("##pokeSlot{}LeafGreen", x).data(), nullptr, ImGuiComboFlags_CustomPreview)){
+			if(ImGui::BeginCombo(std::format("##pokeSlot{}LeafGreen", x).data(), nullptr, 0)){
 				for(uint32_t i = 0; i < PokemonNames.size(); i++){
 						bool is_selected = (CurrentEncounterData.mLeafGreen[x] == i);
 						ImGui::Image(PokemonIcons[i], {32,32});
